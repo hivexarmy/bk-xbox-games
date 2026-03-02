@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BK Xbox Games — A Trilogia Lendária de 2006</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Inter:wght@300;400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --xbox-green: #107C10;
+      --xbox-green-light: #52B043;
+      --bk-red: #C8102E;
+      --bk-yellow: #F5A800;
+      --bk-orange: #FF6A00;
+      --sneak-purple: #7B2FBE;
+      --sneak-purple-light: #A855F7;
+      --pocket-cyan: #00B4D8;
+      --pocket-cyan-light: #48CAE4;
+      --bumpin-orange: #FF6A00;
+      --bumpin-orange-light: #FF9F1C;
+      --bg-dark: #050505;
+      --bg-card: #0D0D0D;
+      --bg-card2: #111111;
+      --text-main: #E8E8E8;
+      --text-muted: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* SCANLINES OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0,0,0,0.15) 2px,
+        rgba(0,0,0,0.15) 4px
+      );
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(16,124,16,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(200,16,46,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 80%, rgba(255,106,0,0.08) 0%, transparent 50%),
+        var(--bg-dark);
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(82,176,67,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(82,176,67,0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .hero-badge {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.7rem;
+      color: var(--bk-yellow);
+      background: rgba(245,168,0,0.1);
+      border: 1px solid var(--bk-yellow);
+      padding: 0.4rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px var(--bk-yellow);
+      animation: pulse-badge 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-badge {
+      0%, 100% { box-shadow: 0 0 8px rgba(245,168,0,0.4); }
+      50% { box-shadow: 0 0 20px rgba(245,168,0,0.8); }
+    }
+
+    .hero-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hero-logo-bk {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid var(--bk-red);
+      box-shadow: 0 0 20px rgba(200,16,46,0.5);
+      background: var(--bk-red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: white;
+    }
+
+    .hero-logo-x {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid var(--xbox-green);
+      box-shadow: 0 0 20px rgba(16,124,16,0.5);
+      background: var(--xbox-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 1.6rem;
+      color: white;
+    }
+
+    .hero-plus {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2rem;
+      color: var(--text-muted);
+    }
+
+    .hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--bk-yellow) 0%, var(--bk-orange) 40%, var(--xbox-green-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-subtitle {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      color: var(--text-muted);
+      max-width: 600px;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+
+    .hero-stat-number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--bk-yellow);
+      text-shadow: 0 0 20px rgba(245,168,0,0.6);
+      display: block;
+    }
+
+    .hero-stat-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      color: var(--xbox-green-light);
+      letter-spacing: 2px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-8px); }
+    }
+
+    /* ===== MARQUEE STRIP ===== */
+    .marquee-strip {
+      background: linear-gradient(90deg, var(--bk-red), #8B0000, var(--bk-red));
+      padding: 0.8rem 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(200,16,46,0.5);
+      border-bottom: 1px solid rgba(200,16,46,0.5);
+    }
+
+    .marquee-inner {
+      display: flex;
+      animation: marquee 25s linear infinite;
+      white-space: nowrap;
+    }
+
+    .marquee-inner span {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+      color: var(--bk-yellow);
+      padding: 0 3rem;
+      letter-spacing: 2px;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      font-family: 'Rajdhani', sans-serif;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 3rem;
+    }
+
+    /* ===== GAME CARDS ===== */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px);
+    }
+
+    /* Sneak King */
+    .card-sneak {
+      --card-color: var(--sneak-purple);
+      --card-color-light: var(--sneak-purple-light);
+    }
+    .card-sneak:hover {
+      box-shadow: 0 20px 60px rgba(123,47,190,0.4), 0 0 0 1px rgba(123,47,190,0.3);
+    }
+
+    /* Pocketbike Racer */
+    .card-pocket {
+      --card-color: var(--pocket-cyan);
+      --card-color-light: var(--pocket-cyan-light);
+    }
+    .card-pocket:hover {
+      box-shadow: 0 20px 60px rgba(0,180,216,0.4), 0 0 0 1px rgba(0,180,216,0.3);
+    }
+
+    /* Big Bumpin' */
+    .card-bumpin {
+      --card-color: var(--bumpin-orange);
+      --card-color-light: var(--bumpin-orange-light);
+    }
+    .card-bumpin:hover {
+      box-shadow: 0 20px 60px rgba(255,106,0,0.4), 0 0 0 1px rgba(255,106,0,0.3);
+    }
+
+    .card-header {
+      position: relative;
+      height: 260px;
+      overflow: hidden;
+      background: var(--bg-card2);
+    }
+
+    .card-header::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, var(--bg-card) 100%);
+    }
+
+    .card-header img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 1rem;
+      transition: transform 0.5s ease;
+    }
+
+    .game-card:hover .card-header img {
+      transform: scale(1.05);
+    }
+
+    .card-glow {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--card-color), transparent);
+    }
+
+    .card-number {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.6rem;
+      color: var(--card-color-light);
+      background: rgba(0,0,0,0.7);
+      padding: 0.3rem 0.5rem;
+      border-radius: 4px;
+      border: 1px solid var(--card-color);
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .card-tag {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      color: var(--card-color-light);
+      letter-spacing: 1px;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
+    }
+
+    .card-release {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-release::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--card-color-light);
+      box-shadow: 0 0 6px var(--card-color-light);
+    }
+
+    .card-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: #AAA;
+      margin-bottom: 1.5rem;
+    }
+
+    .card-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card-fact {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      color: #888;
+      line-height: 1.5;
+    }
+
+    .card-fact::before {
+      content: '▸';
+      color: var(--card-color-light);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .card-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin: 1.2rem 0;
+    }
+
+    .card-genre {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .genre-tag {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-muted);
+    }
+
+    /* ===== CAMPAIGN SECTION ===== */
+    .campaign-section {
+      background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(16,124,16,0.05) 50%, var(--bg-dark) 100%);
+      padding: 5rem 2rem;
+    }
+
+    .campaign-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .campaign-grid { grid-template-columns: 1fr; }
+    }
+
+    .campaign-text h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: var(--bk-yellow);
+      text-shadow: 0 0 20px rgba(245,168,0,0.3);
+    }
+
+    .campaign-text p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #999;
+      margin-bottom: 1rem;
+    }
+
+    .campaign-text p strong {
+      color: var(--bk-orange);
+    }
+
+    .campaign-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .camp-stat {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 8px;
+      padding: 1.2rem;
+      text-align: center;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    .camp-stat:hover {
+      border-color: rgba(245,168,0,0.3);
+      box-shadow: 0 0 20px rgba(245,168,0,0.1);
+    }
+
+    .camp-stat-val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--bk-yellow);
+      display: block;
+    }
+
+    .camp-stat-lbl {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 0.3rem;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline-section {
+      padding: 5rem 2rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--xbox-green), var(--bk-yellow), var(--bk-red));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 1.5rem;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2.35rem;
+      top: 0.2rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bk-yellow);
+      border: 2px solid var(--bg-dark);
+      box-shadow: 0 0 10px rgba(245,168,0,0.6);
+    }
+
+    .timeline-date {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.55rem;
+      color: var(--bk-orange);
+      letter-spacing: 1px;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-text {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #888;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #080808;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding: 3rem 2rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+
+    .footer-col h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-col p,
+    .footer-col li {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      list-style: none;
+      margin-bottom: 0.3rem;
+    }
+
+    .footer-col a {
+      color: var(--xbox-green-light);
+      text-decoration: none;
+    }
+    .footer-col a:hover { text-decoration: underline; }
+
+    .footer-copy {
+      max-width: 1200px;
+      margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.04);
+      text-align: center;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 0.5rem;
+      color: #444;
+      letter-spacing: 1px;
+      line-height: 2;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .games-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 1rem; }
+      .hero-stat-number { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-badge">★ EDIÇÃO LIMITADA · NOVEMBRO 2006 ★</div>
+    <div class="hero-logo-wrap">
+      <div class="hero-logo-bk">BK</div>
+      <div class="hero-plus">×</div>
+      <div class="hero-logo-x">X</div>
+    </div>
+    <h1>BURGER KING<br>XBOX GAMES</h1>
+    <p class="hero-subtitle">A trilogia de games de fast-food mais ousada da história dos videogames</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-number">3</span>
+        <span class="hero-stat-label">Jogos</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">3.2M+</span>
+        <span class="hero-stat-label">Cópias Vendidas</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">$3.99</span>
+        <span class="hero-stat-label">Preço original</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-number">2006</span>
+        <span class="hero-stat-label">Ano</span>
+      </div>
+    </div>
+    <div class="hero-scroll">▼ SCROLL DOWN ▼</div>
+  </header>
+
+  <!-- MARQUEE STRIP -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-inner">
+      <span>🍔 SNEAK KING</span>
+      <span>🏍️ POCKETBIKE RACER</span>
+      <span>🎳 BIG BUMPIN'</span>
+      <span>🎮 XBOX 360 · XBOX</span>
+      <span>📅 19/11/2006</span>
+      <span>👑 THE KING IS WATCHING</span>
+      <span>🍔 SNEAK KING</span>
+      <span>🏍️ POCKETBIKE RACER</span>
+      <span>🎳 BIG BUMPIN'</span>
+      <span>🎮 XBOX 360 · XBOX</span>
+      <span>📅 19/11/2006</span>
+      <span>👑 THE KING IS WATCHING</span>
+    </div>
+  </div>
+
+  <!-- GAMES SECTION -->
+  <section>
+    <p class="section-subtitle">// A TRILOGIA //</p>
+    <h2 class="section-title">OS 3 JOGOS LENDÁRIOS</h2>
+    <p style="text-align:center; font-family:'Inter',sans-serif; color:#777; max-width:600px; margin: 0 auto 3rem; font-size:0.9rem; line-height:1.7;">
+      Lançados em 19 de novembro de 2006 com apenas <strong style="color:var(--bk-yellow)">$3,99</strong> cada ao comprar no BK, os três jogos se tornaram um fenômeno cultural.
+    </p>
+
+    <div class="games-grid">
+
+      <!-- SNEAK KING -->
+      <div class="game-card card-sneak">
+        <div class="card-glow"></div>
+        <div class="card-header">
+          <span class="card-number">#01</span>
+          <img
+            src="https://upload.wikimedia.org/wikipedia/en/e/e2/Sneak_King_Coverart.png"
+            alt="Sneak King Cover Art"
+            loading="lazy"
+            onerror="this.src='https://upload.wikimedia.org/wikipedia/en/e/e2/Sneak_King_Coverart.png'; this.onerror=null;"
+          >
+        </div>
+        <div class="card-body">
+          <span class="card-tag">// BK GAME 01</span>
+          <h3 class="card-title">Sneak King</h3>
+          <div class="card-release">19 de Novembro, 2006</div>
+          <p class="card-desc">
+            O jogo mais icônico da trilogia. Você controla o The King — o mascote perturbadoramente sorridente do Burger King — e precisa se esgueirar sorrateiramente para surpreender trabalhadores famintos com refeições do BK. Quanto mais dramático o susto, maior a pontuação.
+          </p>
+          <hr class="card-divider">
+          <div class="card-genre">
+            <span class="genre-tag">Stealth</span>
+            <span class="genre-tag">Ação</span>
+            <span class="genre-tag">Humor</span>
+          </div>
+          <hr class="card-divider">
+          <div class="card-facts">
+            <div class="card-fact">Desenvolvido pela Blitz Games Studios, especialistas em jogos de arcade.</div>
+            <div class="card-fact">O The King persiste como um dos mascotes mais inquietantes do marketing americano.</div>
+            <div class="card-fact">Disponível para Xbox e Xbox 360, com gráficos surpreendentemente polidos para um game promocional.</div>
+            <div class="card-fact">Tornou-se o jogo favorito dos fãs da trilogia, com culto próprio na internet.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- POCKETBIKE RACER -->
+      <div class="game-card card-pocket">
+        <div class="card-glow"></div>
+        <div class="card-header">
+          <span class="card-number">#02</span>
+          <img
+            src="https://upload.wikimedia.org/wikipedia/en/9/92/Pocketbike_Racer_Coverart.png"
+            alt="Pocketbike Racer Cover Art"
+            loading="lazy"
+          >
+        </div>
+        <div class="card-body">
+          <span class="card-tag">// BK GAME 02</span>
+          <h3 class="card-title">Pocketbike Racer</h3>
+          <div class="card-release">19 de Novembro, 2006</div>
+          <p class="card-desc">
+            Um jogo de corrida no estilo kart racing, onde os personagens do universo BK pilotam miniciletas em pistas temáticas do fast-food. Com modos multiplayer e power-ups, é o título mais acessível para jogo em família da trilogia.
+          </p>
+          <hr class="card-divider">
+          <div class="card-genre">
+            <span class="genre-tag">Racing</span>
+            <span class="genre-tag">Kart</span>
+            <span class="genre-tag">Multiplayer</span>
+          </div>
+          <hr class="card-divider">
+          <div class="card-facts">
+            <div class="card-fact">Também desenvolvido pela Blitz Games Studios no mesmo engine dos outros títulos.</div>
+            <div class="card-fact">Inspirado na febre das pocketbikes que dominou a cultura pop americana em 2005-2006.</div>
+            <div class="card-fact">Suportava até 4 jogadores localmente — perfeito para o público familiar do BK.</div>
+            <div class="card-fact">Apresentou personagens inéditos exclusivos para o universo BK Games.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BIG BUMPIN' -->
+      <div class="game-card card-bumpin">
+        <div class="card-glow"></div>
+        <div class="card-header">
+          <span class="card-number">#03</span>
+          <img
+            src="https://upload.wikimedia.org/wikipedia/en/5/5d/Big_Bumpin%27_Coverart.png"
+            alt="Big Bumpin' Cover Art"
+            loading="lazy"
+          >
+        </div>
+        <div class="card-body">
+          <span class="card-tag">// BK GAME 03</span>
+          <h3 class="card-title">Big Bumpin'</h3>
+          <div class="card-release">19 de Novembro, 2006</div>
+          <p class="card-desc">
+            Um jogo de bumper cars (carrinho bate-bate) com múltiplos modos de jogo. Os personagens do BK se enfrentam em arenas temáticas com carrinhos elétricos, competindo em objetivos variados como hockey, demolição e sobrevivência.
+          </p>
+          <hr class="card-divider">
+          <div class="card-genre">
+            <span class="genre-tag">Arena</span>
+            <span class="genre-tag">Party Game</span>
+            <span class="genre-tag">Multiplayer</span>
+          </div>
+          <hr class="card-divider">
+          <div class="card-facts">
+            <div class="card-fact">Completava a trilogia com foco em party game para grupos e família.</div>
+            <div class="card-fact">Oferecia mais de 6 modos de jogo diferentes nas arenas, garantindo rejogabilidade.</div>
+            <div class="card-fact">O design das arenas incluía elementos visuais icônicos do Burger King.</div>
+            <div class="card-fact">Considerado por muitos o mais criativo em termos de modos de jogo variados.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CAMPAIGN SECTION -->
+  <div class="campaign-section">
+    <div class="campaign-inner">
+      <p class="section-subtitle" style="text-align:center; font-family:'Rajdhani',sans-serif; color:var(--text-muted); letter-spacing:3px; text-transform:uppercase; margin-bottom:0.5rem;">// A CAMPANHA //</p>
+      <h2 class="section-title" style="text-align:center; font-family:'Orbitron',sans-serif; font-size:clamp(1.5rem,3vw,2.5rem); margin-bottom:3rem;">MARKETING GENIAL</h2>
+      <div class="campaign-grid">
+        <div class="campaign-text">
+          <h2>Como o BK Revolucionou o Marketing de Games</h2>
+          <p>
+            Em 2006, o Burger King fez uma parceria inédita com a <strong>Microsoft</strong> e a <strong>Blitz Games Studios</strong> para criar três jogos originais para Xbox e Xbox 360 — vendidos por apenas <strong>$3,99 cada</strong> ao comprar qualquer refeição no restaurante.
+          </p>
+          <p>
+            A estratégia era ousada: usar o videogame como veículo de marketing direto ao consumidor. Mas o resultado superou todas as expectativas. Os jogos foram <strong>aclamados pela crítica</strong> como produção surpreendentemente competente para títulos promocionais.
+          </p>
+          <p>
+            A trilogia se tornou um case de sucesso do marketing de jogos, frequentemente citada como prova de que branded content pode ser genuinamente divertido. <strong>O The King se tornou um ícone cultural</strong> que transcendeu a campanha original.
+          </p>
+          <p>
+            Décadas depois, os jogos continuam sendo encontrados em coleções, leiloados online e discutidos em comunidades de retrogaming — provando que a aposta foi muito além de uma simples promoção de fast-food.
+          </p>
+        </div>
+        <div class="campaign-stats">
+          <div class="camp-stat">
+            <span class="camp-stat-val">3.2M+</span>
+            <span class="camp-stat-lbl">Cópias Vendidas</span>
+          </div>
+          <div class="camp-stat">
+            <span class="camp-stat-val">$3.99</span>
+            <span class="camp-stat-lbl">Preço de Venda</span>
+          </div>
+          <div class="camp-stat">
+            <span class="camp-stat-val">2</span>
+            <span class="camp-stat-lbl">Plataformas</span>
+          </div>
+          <div class="camp-stat">
+            <span class="camp-stat-val">1</span>
+            <span class="camp-stat-lbl">Estúdio: Blitz</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline-section">
+    <p class="section-subtitle" style="font-family:'Rajdhani',sans-serif; color:var(--text-muted); letter-spacing:3px; text-transform:uppercase; margin-bottom:0.5rem; text-align:center;">// HISTÓRIA //</p>
+    <h2 class="section-title" style="font-family:'Orbitron',sans-serif; font-size:clamp(1.5rem,3vw,2.5rem); text-align:center; margin-bottom:3rem;">LINHA DO TEMPO</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2003</div>
+        <div class="timeline-title">O Mascote Retorna</div>
+        <p class="timeline-text">O Burger King relança "The King" como mascote com uma campanha de marketing incomum e provocativa. A figura silenciosa e sorridente começa a ganhar popularidade nos EUA.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2004 - 2005</div>
+        <div class="timeline-title">Parceria com a Microsoft</div>
+        <p class="timeline-text">O BK fecha acordo com a Microsoft para usar o Xbox como plataforma exclusiva. A Blitz Games Studios é contratada para desenvolver os três títulos simultaneamente.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2006 — Início do Ano</div>
+        <div class="timeline-title">Desenvolvimento em Segredo</div>
+        <p class="timeline-text">Os jogos são desenvolvidos com produção profissional — engine própria, voice acting, multiplayer online via Xbox Live. Nada de shovelware: o BK queria qualidade real.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot" style="background:var(--xbox-green-light); box-shadow:0 0 10px rgba(82,176,67,0.8)"></div>
+        <div class="timeline-date" style="color:var(--xbox-green-light)">19 DE NOVEMBRO DE 2006</div>
+        <div class="timeline-title">LANÇAMENTO DA TRILOGIA</div>
+        <p class="timeline-text">Sneak King, Pocketbike Racer e Big Bumpin' chegam simultaneamente às lojas do Burger King nos EUA. O preço de $3,99 (com compra) causa fila nos restaurantes. Em semanas, mais de 3 milhões de cópias são vendidas.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2007 - 2008</div>
+        <div class="timeline-title">Fenômeno Cultural</div>
+        <p class="timeline-text">Os jogos se tornam assunto em revistas especializadas, podcasts e programas de TV. Sneak King especialmente vira meme antes de "meme" ser uma palavra comum. O The King se consolida como ícone.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Hoje</div>
+        <div class="timeline-title">Legado Retro</div>
+        <p class="timeline-text">A trilogia é colecionada, estudada em cursos de marketing e citada como exemplo pioneiro de branded entertainment em games. Um capítulo único na história dos videogames e do marketing.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h3>🎮 BK XBOX GAMES</h3>
+        <p>Um tributo à trilogia de jogos mais inesperada da história do fast-food. Feito com nostalgia e respeito a um dos melhores casos de branded content da era dos jogos.</p>
+        <p style="margin-top:1rem; color:#555; font-size:0.75rem;">Site criado como homenagem. Todos os direitos dos jogos pertencem ao Burger King e à Microsoft.</p>
+      </div>
+      <div class="footer-col">
+        <h3>🕹️ OS JOGOS</h3>
+        <ul>
+          <li>🟣 Sneak King (2006)</li>
+          <li>🔵 Pocketbike Racer (2006)</li>
+          <li>🟠 Big Bumpin' (2006)</li>
+          <li style="margin-top:0.5rem; color:#555;">Plataformas: Xbox, Xbox 360</li>
+          <li style="color:#555;">Desenvolvedor: Blitz Games Studios</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>📚 REFERÊNCIAS</h3>
+        <ul>
+          <li><a href="https://en.wikipedia.org/wiki/Sneak_King" target="_blank">Wikipedia — Sneak King</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Pocketbike_Racer" target="_blank">Wikipedia — Pocketbike Racer</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Big_Bumpin%27" target="_blank">Wikipedia — Big Bumpin'</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Burger_King_video_games" target="_blank">BK Video Games History</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-copy">
+      © 2006–2024 BURGER KING XBOX GAMES TRIBUTE · BUILT WITH ♥ AND NOSTALGIA<br>
+      ALL GAME ASSETS & TRADEMARKS © BURGER KING CORPORATION & MICROSOFT
+    </div>
+  </footer>
+
+</body>
+</html>
